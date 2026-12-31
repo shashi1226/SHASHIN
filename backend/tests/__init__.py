@@ -1,0 +1,1 @@
+"""Isolated SHASHIN authentication tests."""

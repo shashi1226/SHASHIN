@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* Class-based dark mode, synchronized by the existing ThemeProvider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* SHASHIN design tokens: warm editorial light theme. */
+:root {
+  color-scheme: light;
+
+  --background: #f5f4f0;
+  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-secondary: #eeece6;
+  --surface-elevated: #ffffff;
+  --border: #e2ded5;
+  --border-strong: #c9c3b8;
+
+  --muted: #85827c;
+  --muted-foreground: #625f59;
+
+  --primary: #a66e32;
+  --primary-foreground: #ffffff;
+  --accent: #efc58e;
+  --secondary-accent: #87958a;
+
+  --success: #397a58;
+  --warning: #986022;
+  --danger: #b84444;
+  --danger-foreground: #ffffff;
+  --focus-ring: #a66e32;
+
+  --overlay: rgb(23 23 23 / 48%);
+  --selection: rgb(166 110 50 / 22%);
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --shadow-soft: 0 8px 28px rgb(34 29 22 / 6%);
+  --shadow-raised: 0 18px 48px rgb(34 29 22 / 10%);
+
+  --motion-fast: 140ms;
+  --motion-standard: 220ms;
+  --motion-slow: 360ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* SHASHIN design tokens: charcoal studio dark theme. */
+.dark {
+  color-scheme: dark;
+
+  --background: #101010;
+  --foreground: #f4f2ed;
+  --surface: #1b1b1b;
+  --surface-secondary: #242424;
+  --surface-elevated: #202020;
+  --border: #353535;
+  --border-strong: #505050;
+
+  --muted: #aaa69e;
+  --muted-foreground: #c4c0b8;
+
+  --primary: #efc58e;
+  --primary-foreground: #24201a;
+  --accent: #efc58e;
+  --secondary-accent: #a4b0a5;
+
+  --success: #78b48e;
+  --warning: #efc58e;
+  --danger: #f18b8b;
+  --danger-foreground: #2b1111;
+  --focus-ring: #efc58e;
+
+  --overlay: rgb(0 0 0 / 68%);
+  --selection: rgb(239 197 142 / 24%);
+
+  --shadow-soft: 0 8px 28px rgb(0 0 0 / 18%);
+  --shadow-raised: 0 18px 48px rgb(0 0 0 / 32%);
+}
+
+/* Tailwind v4 theme integration. Existing semantic color names stay valid. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-focus-ring: var(--focus-ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+}
+
+/* Global document defaults. */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--foreground);
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Consistent transitions without forcing motion on every property. */
+.ui-transition {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--motion-ease);
+}
+
+/* Reusable accessible skip link for page shells that add one. */
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-160%);
+  border-radius: var(--radius-control);
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.75rem 1rem;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle route-entry motion; app/template.tsx remounts this shell on navigation. */
+.route-transition {
+  animation: shashin-route-enter var(--motion-slow) var(--motion-ease) both;
+}
+
+@keyframes shashin-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keep the skip-link destination comfortably clear of the viewport edge. */
+#page-content {
+  scroll-margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition {
+    animation: none;
+    transform: none;
+  }
+}

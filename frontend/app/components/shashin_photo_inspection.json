@@ -1,0 +1,99 @@
+{
+  "message": "Photo inspected successfully",
+  "filename": "1785313921590.jpeg",
+  "content_type": "image/jpeg",
+  "file_size_bytes": 3582801,
+  "image": {
+    "format": "JPEG",
+    "width": 3070,
+    "height": 3838,
+    "aspect_ratio": 0.8
+  },
+  "exif": {
+    "Make": "Nikon",
+    "Model": "D3400",
+    "LensModel": null,
+    "ISO": "800",
+    "Aperture": "f/6.3",
+    "ShutterSpeed": "1/800s",
+    "FocalLength": "300mm",
+    "DateTimeOriginal": "2025:09:29 16:21:23"
+  },
+  "metrics": {
+    "brightness": 141.67,
+    "contrast": 26.13,
+    "saturation": 139.66,
+    "sharpness": 6.36
+  },
+  "exposure": {
+    "shadow_clipping": 0.03,
+    "highlight_clipping": 3.06,
+    "midtone_percentage": 96.91
+  },
+  "interpretation": {
+    "observations": [
+      "The average brightness falls within a moderate range.",
+      "Some bright areas are approaching the highlight clipping range.",
+      "The image has relatively low tonal contrast."
+    ],
+    "possible_issues": [
+      "The image may contain limited edge detail or appear soft."
+    ]
+  },
+  "evaluation": {
+    "exposure_assessment": "The image contains some highlight clipping.",
+    "shadow_assessment": "There is limited shadow clipping.",
+    "brightness_assessment": "Average brightness is within a moderate range."
+  },
+  "camera_recommendations": [
+    {
+      "setting": "ISO",
+      "current": "ISO 800",
+      "recommendation": "Consider lowering ISO if the available light allows it.",
+      "reason": "A lower ISO can help preserve cleaner image detail."
+    }
+  ],
+  "analysis": {
+    "overallScore": 72,
+    "scores": [
+      {
+        "name": "Composition",
+        "score": 73
+      },
+      {
+        "name": "Exposure",
+        "score": 95
+      },
+      {
+        "name": "Lighting",
+        "score": 90
+      },
+      {
+        "name": "Focus",
+        "score": 20
+      }
+    ],
+    "strengths": [
+      "Highlight clipping is relatively limited.",
+      "Shadow clipping is relatively limited.",
+      "Overall exposure is well controlled.",
+      "The image has a balanced tonal range."
+    ],
+    "improvements": [
+      "The image has relatively limited edge detail and may appear soft."
+    ],
+    "whyItMatters": {
+      "title": "Understand image sharpness",
+      "explanation": "Sharp edge detail helps important parts of a photograph appear clear and defined."
+    },
+    "practiceChallenge": {
+      "title": "Practice sharper photographs.",
+      "description": "Photograph the same subject three times while keeping the camera steady. Compare the edge detail in each photograph."
+    }
+  },
+  "ai_coaching": {
+    "status": "pending",
+    "coaching": null,
+    "message": "AI coaching has not been generated yet."
+  }
+}

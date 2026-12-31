@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+pillow
+numpy
+openai
+exifread
+python-dotenv
+pymongo>=4.13
+google-genai>=1.0
+argon2-cffi>=23.1
+email-validator>=2.0
+rawpy>=0.25.0

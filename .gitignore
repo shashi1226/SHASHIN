@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+
+# Uploaded/generated files
+uploads/
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+# Backup files
+*backup
+*.bak
+*.old
+
+# Historical SHASHIN backups and patch snapshots (keep locally, exclude from Git)
+/A2.4.1-before-patch/
+/A2.4.2-before-patch/
+/backend_backup_*/
+/backend_backup_before_phase2/
+/backend_cookie_safety_test/
+/SHASHIN-A2.2-Patch/
+/SHASHIN-A2.3-Step1-Patch/
+/SHASHIN-A2.3-Step2-Patch/
+/SHASHIN-A2.3-Step3-Backup-*/
+/SHASHIN-A2.3-Step3-Patch/
+/SHASHIN_Phase2_Auth_Foundation/
+/_source_export/
+/_source_export_clean/
+# Historical review and patch artifacts (keep locally, exclude from Git)
+/AnalysisResult-A2.4.2-review.tsx
+/CHANGE_INVENTORY.txt
+/PATCH_NOTES.md
+/SHASHIN-A2.4.1.patch
+/SHASHIN_CHANGE_INVENTORY.txt
+/SHASHIN_Second_Review_Report.md
+/SHASHIN_SECURITY_PATCH_NOTES.md
+# Backend diagnostic scripts and generated test results
+/backend/test_ask_gemini.py
+/backend/test_async_gemini.py
+/backend/test_shashin_flash_lite_real_data.py
+/backend/test_sync_timeout.py
+/backend/flash_lite_real_data_results.json
+
+# Historical test backup
+/backend/tests/test_config.py.before-origin-tests
+
+# Historical frontend patch files
+/frontend/SHASHIN-A2.4.1-Corrected.patch
+/frontend/SHASHIN-A2.4.1-Revised.patch
+/frontend/SHASHIN-A2.4.2.patch
+
+# Local editor workspace and generated structure listing
+/frontend/frontend.code-workspace
+/frontend/frontend-app-structure.txt
+
+# Duplicate Claude instruction reference
+/frontend/CLAUDE.md
