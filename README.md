@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://shashin-jet.vercel.app">Live Application</a> •
+  <a href="https://https://shashin-jet.vercel.app">Live Application</a> •
   <a href="https://shashin-backend.onrender.com">Backend API</a> •
   <a href="#features">Features</a> •
   <a href="#getting-started">Getting Started</a>
